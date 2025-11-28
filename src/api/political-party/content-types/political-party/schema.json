@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "political_parties",
+  "info": {
+    "singularName": "political-party",
+    "pluralName": "political-parties",
+    "displayName": "politicalParty"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "politicians": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::politician.politician",
+      "mappedBy": "political_party"
+    }
+  }
+}

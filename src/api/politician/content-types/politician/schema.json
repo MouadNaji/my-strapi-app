@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "politicians",
+  "info": {
+    "singularName": "politician",
+    "pluralName": "politicians",
+    "displayName": "Politician"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "political_party": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::political-party.political-party",
+      "inversedBy": "politicians"
+    }
+  }
+}
